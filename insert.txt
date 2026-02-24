@@ -1,0 +1,50 @@
+insert into departamento (nombre)
+values ('sistemas'),('finanzas'),('ventas'),('RRHH')
+
+select * from departamento
+
+insert into cargo (nombre,salarioBase,iddepartamento)
+values ('desarrollador',3500000,1),('CFO',2800000,2),('vendedor',1200000,3),('director RRHH',3300000,4)
+
+select * from cargo
+
+insert into tipo_contrato(descripcion)
+values ('termino fijo'),('termino indefinido'),('Obra o Labor'),('termino fijo')
+
+select * from tipo_contrato
+
+INSERT INTO empleados (documento, nombre_empleado, email, fecha_ingreso, idcargo, idtipoContrato) VALUES
+('1001', 'Carlos', 'carlos@mail.com', '2022-01-10', 1, 1),
+('1002', 'Laura', 'laura@mail.com', '2023-03-15', 2, 2),
+('1003', 'Miguel', 'miguel@mail.com', '2021-07-20', 3, 3),
+('1004', 'Ana', 'ana@mail.com', '2020-11-05', 4, 4);
+ 
+select * from empleados
+
+INSERT INTO nomina (PeriodoInicio, PeriodoFin, total_devengado, total_deduciones, idEmpleado) VALUES
+('2026-01-01', '2026-01-31', 3500.00, 350.00, 1),
+('2026-01-01', '2026-01-31', 2500.00, 250.00, 2),
+('2026-01-01', '2026-01-31', 4000.00, 400.00, 3),
+('2026-01-01', '2026-01-31', 3000.00, 300.00, 4);
+
+select * from nomina
+
+INSERT INTO detalleNomina (concepto, Tipo, valor, id_nomina) VALUES
+('Salario Base', 'Devengado', 3500.00, 1),
+('Salud', 'Deduccion', 150.00, 1),
+('Pension', 'Deduccion', 200.00, 1),
+
+('Salario Base', 'Devengado', 2500.00, 2),
+('Salud', 'Deduccion', 100.00, 2),
+('Pension', 'Deduccion', 150.00, 2),
+
+('Salario Base', 'Devengado', 4000.00, 3),
+('Salud', 'Deduccion', 180.00, 3),
+('Pension', 'Deduccion', 220.00, 3),
+
+('Salario Base', 'Devengado', 3000.00, 4),
+('Salud', 'Deduccion', 120.00, 4),
+('Pension', 'Deduccion', 180.00, 4);
+
+select * from detalleNomina
+

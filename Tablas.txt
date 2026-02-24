@@ -1,0 +1,53 @@
+Create database Nomina
+use Nomina
+
+create table departamento(
+idDepartamento int primary key identity(1,1),
+nombre varchar (10)
+);
+
+create table cargo(
+idcargo int primary key identity(1,1),
+nombre varchar(100) not null,
+salarioBase decimal(10,2),
+iddepartamento int not null,
+foreign key(iddepartamento) references departamento(idDepartamento)
+);
+
+create table tipo_contrato(
+idTipoContrato int primary key identity(1,1),
+descripcion varchar(50)
+);
+
+create table empleados(
+idEmpleado int primary key identity(1,1),
+documento varchar(20) unique not null,
+nombre_empleado varchar(10),
+email varchar(20),
+fecha_ingreso date,
+idcargo int not null,
+idtipoContrato int not null
+foreign key (idcargo) references cargo(idcargo),
+foreign key(idtipoContrato) references tipo_contrato(idTipoContrato)
+);
+
+create table nomina(
+idNomina int primary key identity(1,1),
+ PeriodoInicio DATE NOT NULL,
+ PeriodoFin DATE NOT NULL,
+ total_devengado decimal (10,2),
+ total_deduciones decimal (10,2),
+ idEmpleado int not null,
+foreign key(idEmpleado) references empleados(idEmpleado)
+
+);
+
+CREATE TABLE detalleNomina (
+    IdDetalle INT PRIMARY KEY IDENTITY(1,1),
+   concepto VARCHAR(100) NOT NULL,
+    Tipo VARCHAR(10) CHECK (Tipo IN ('Devengado', 'Deduccion')),
+	valor decimal (10,2) not null,
+	id_nomina int not null,
+	foreign key(id_nomina) references nomina(idNomina)
+
+);
